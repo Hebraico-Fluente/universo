@@ -20,7 +20,7 @@ const LISTS = {
   schedule: { label: "Cronograma", item: "Momento", add: "Adicionar momento", fields: [["time", "Horário", "text", 10], ["title", "Título", "text", 60], ["text", "Descrição curta", "text", 160], ["icon", "Ícone", "icon"]], blank: { time: "", title: "", text: "", icon: "clock" } },
   dress: { label: "Traje", item: "Orientação", add: "Adicionar orientação", fields: [["title", "Título", "text", 60], ["text", "Explicação", "area", 300], ["icon", "Ícone", "icon"]], blank: { title: "", text: "", icon: "shirt" } },
   faq: { label: "Dúvidas", item: "Pergunta", add: "Adicionar pergunta", fields: [["q", "Pergunta", "text", 160], ["a", "Resposta", "area", 600]], blank: { q: "", a: "" } },
-  gifts: { label: "Presentes", item: "Presente", add: "Adicionar presente", fields: [["title", "Título", "text", 80], ["cents", "Valor (vazio = valor livre)", "money"], ["icon", "Ícone", "icon", 0, true], ["note", "Nota curta (opcional)", "text", 160]], blank: { title: "", cents: 0, icon: "heart" } },
+  gifts: { label: "Presentes", item: "Presente", add: "Adicionar presente", fields: [["title", "Título", "text", 80], ["cents", "Valor (vazio = valor livre)", "money"], ["icon", "Ícone", "icon", 0, true], ["note", "Nota curta (opcional)", "text", 160], ["image", "", "keep"]], blank: { title: "", cents: 0, icon: "heart" } },
   quiz: { label: "Quiz", item: "Pergunta", add: "Adicionar pergunta", fields: [["q", "Pergunta", "text", 160], ["options", "Opções", "options"], ["fact", "Curiosidade (aparece depois da resposta)", "area", 300]], blank: { q: "", options: ["", "", "", ""], answer: 0, fact: "" } },
 };
 
@@ -195,7 +195,7 @@ function itemHtml(key, it, i, n) {
     if (type === "image") return imageField({ name: f, label, value: it[f] || "", lab });
     if (type === "money") return field({ name: f, label, value: reais(it.cents), lab, attrs: `inputmode="decimal" placeholder="R$ 0,00" data-money`, cls: "ed-money" });
     if (type === "options") return optionsHtml(it, pre);
-    // guardado sem campo visível (ex.: vídeo do capítulo, colocado pelo Gueta Studio): só volta igual no salvar
+    // guardado sem campo visível (ex.: vídeo do capítulo e foto do presente, colocados pelo Gueta Studio): só volta igual no salvar
     if (type === "keep") return it[f] ? `<input type="hidden" name="${f}" value="${esc(it[f])}">${f === "video" ? `<p class="small muted">Este capítulo tem um vídeo. Para trocar ou tirar, fale com o Gueta Studio.</p>` : ""}` : "";
     return field({ name: f, label, value: it[f] ?? "", max, lab, area: type === "area" });
   }).join("");
