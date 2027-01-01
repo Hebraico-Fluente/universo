@@ -19,6 +19,13 @@ const read = f => fs.readFileSync(new URL("../" + f, import.meta.url), "utf8");
   ok(!read("public/assets/site-mods/documentario.js").includes("Confirmar presença") && read("public/assets/site-mods/documentario.js").includes("Voltar ao site"), "último capítulo do documentário: sem “Confirmar presença”, só “Voltar ao site”");
 }
 
+/* ---------- painel: salvar os presentes não apaga as fotos ---------- */
+{
+  const painel = read("public/assets/painel/site.js");
+  const campos = painel.slice(painel.indexOf("  gifts: { label:"), painel.indexOf("  quiz: { label:"));
+  ok(campos.includes('["image", "", "keep"]'), "presentes: o formulário do painel devolve a foto de cada presente ao salvar");
+}
+
 /* ---------- quiz: uma vez por pessoa (tela) ---------- */
 {
   const site = read("public/assets/site.js");
